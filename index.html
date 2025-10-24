@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Πίτα Βαλίας - Ψητοπωλείο</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Roboto',sans-serif; }
+  body { background-color:#fff8f0; color:#333; line-height:1.6; }
+  header { background:#d32f2f; color:white; padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center; }
+  header h1 { font-size:2rem; }
+  nav a { color:white; text-decoration:none; margin-left:1.5rem; font-weight:bold; }
+  nav a:hover { text-decoration:underline; }
+
+  .hero { background:url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1470&q=80') center/cover no-repeat; height:70vh; display:flex; justify-content:center; align-items:center; color:white; text-shadow:2px 2px 4px rgba(0,0,0,0.6); }
+  .hero h2 { font-size:3rem; background:rgba(0,0,0,0.5); padding:1rem 2rem; border-radius:10px; text-align:center; }
+
+  section { padding:4rem 2rem; }
+  h2.section-title { text-align:center; margin-bottom:2rem; color:#d32f2f; }
+
+  .menu-category { margin-bottom:2rem; }
+  .menu-category h3 { cursor:pointer; background:#d32f2f; color:white; padding:0.5rem 1rem; border-radius:5px; user-select:none; }
+  .menu-category ul { display:none; list-style:none; padding-left:1rem; margin-top:0.5rem; }
+  .menu-category ul li { padding:0.3rem 0; border-bottom:1px solid #eee; }
+  .menu-category ul.open { display:block !important; }
+
+  .about, .contact { max-width:900px; margin:auto; text-align:center; }
+  .contact form { display:flex; flex-direction:column; gap:1rem; max-width:400px; margin:auto; }
+  .contact input, .contact textarea { padding:0.8rem; border-radius:5px; border:1px solid #ccc; }
+  .contact button { padding:1rem; border:none; background:#d32f2f; color:white; font-weight:bold; cursor:pointer; border-radius:5px; }
+  .contact button:hover { background:#b71c1c; }
+  #success-msg { display:none; color:green; text-align:center; margin-top:1rem; font-weight:bold; }
+
+  footer { background:#333; color:white; text-align:center; padding:1rem; }
+  @media(max-width:600px){ .hero h2{ font-size:2rem; padding:0.5rem 1rem; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Πίτα Βαλίας</h1>
+  <nav>
+    <a href="#home">Αρχική</a>
+    <a href="#menu">Μενού</a>
+    <a href="#about">Σχετικά</a>
+    <a href="#contact">Επικοινωνία</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h2>Αυθεντικές ελληνικές γεύσεις σε κάθε μπουκιά!</h2>
+</section>
+
+<section id="menu">
+  <h2 class="section-title">Μενού</h2>
+
+  <!-- Ορεκτικά -->
+  <div class="menu-category">
+    <h3>Ορεκτικά</h3>
+    <ul>
+      <li>Πατάτες: 3.50€</li>
+      <li>Πατάτες σως: 3.90€</li>
+      <li>Πατάτες cheddar bacon: 4.50€</li>
+      <li>Τζατζίκι: 3.50€</li>
+      <li>Σως: 3.00€</li>
+      <li>Τυροκαυτερή: 3.80€</li>
+      <li>Φέτα: 4.00€</li>
+      <li>Σαγανάκι: 4.50€</li>
+      <li>Κρέπες με ανθότυρο (3τμχ): 6.00€</li>
+      <li>Κρέπες με κιμά (4τμχ): 6.50€</li>
+      <li>Πίτα παραδοσιακή: 0.60€</li>
+      <li>Πίτα καλαμποκιού: 0.70€</li>
+      <li>Πίτα ολικής: 0.70€</li>
+      <li>Πιτόψωμο: 1.00€</li>
+      <li>Χατσαπούρι με 3 τυριά: 7.50€</li>
+    </ul>
+  </div>
+
+  <!-- Σαλάτες -->
+  <div class="menu-category">
+    <h3>Σαλάτες</h3>
+    <ul>
+      <li>Μαρούλι ατομική:3.80€ κανονική:5.00€</li>
+      <li>Λάχανο-καρότο ατομική:2.50€ κανονική:4.50€</li>
+      <li>Χωριάτικη: 3.50€ / 6.50€</li>
+      <li>Σαλάτα του Καίσαρα: 4.70€ / 7.50€</li>
+      <li>Σέφ: 3.80€ / 7.00€</li>
+    </ul>
+  </div>
+
+  <!-- Σκέτα -->
+  <div class="menu-category">
+    <h3>Σκέτα</h3>
+    <ul>
+      <li>Καλαμάκι κοτόπουλο 120gr: 2.40€</li>
+      <li>Καλαμάκι χοιρινό 120gr: 2.40€</li>
+      <li>Κοτομπέικον: 2.80€</li>
+      <li>Λουκάνικο: 2.40€</li>
+      <li>Καλαμάκι πρόβειο: 3.20€</li>
+      <li>Καλαμάκι μοσχάρι: 3.00€</li>
+      <li>Σασλίκ: 3.60€</li>
+      <li>Κεμπάπ: 2.40€</li>
+    </ul>
+  </div>
+
+  <!-- Σκεπαστές -->
+  <div class="menu-category">
+    <h3>Σκεπαστές</h3>
+    <ul>
+      <li>Γύρος κοτόπουλο κανονική: 8.00€ μεγάλη: 12.00€</li>
+      <li>Γύρος χοιρινό: 9.00€ / 13.00€</li>
+      <li>Μπριζολάκι: 9.00€ / 13.00€</li>
+      <li>Πανσετάκια: 9.00€ / 13.00€</li>
+    </ul>
+  </div>
+
+  <!-- Με το κιλό -->
+  <div class="menu-category">
+    <h3>Με το κιλό</h3>
+    <ul>
+      <li>Κοτόπουλο παϊδάκι: 12.50€</li>
+      <li>Αρνί παϊδάκι: 32.00€</li>
+      <li>Προβατίνα παϊδάκι: 25.00€</li>
+      <li>Κοντοσούβλι χοιρινό: 17.00€</li>
+      <li>Κοντοσούβλι κοτόπουλο: 15.00€</li>
+      <li>Πανσέτα: 13.00€</li>
+      <li>Μπριζολάκι: 13.00€</li>
+      <li>Κοτόπουλο Α/ο: 14.00€</li>
+    </ul>
+  </div>
+
+  <!-- Μερίδες -->
+  <div class="menu-category">
+    <h3>Μερίδες</h3>
+    <ul>
+      <li>Γύρος χοιρινό: 8.00€ / 11.00€</li>
+      <li>Γύρος κοτόπουλο: 7.00€ / 10.00€</li>
+      <li>Καλαμάκι χοιρινό 3τμχ: 11.00€</li>
+      <li>Καλαμάκι κοτόπουλο 3τμχ: 10.00€</li>
+      <li>Κοτομπέικον 3τμχ: 11.50€</li>
+      <li>Πανσέτα 3τμχ: 11.00€</li>
+      <li>Μπριζολάκι 3τμχ: 11.00€</li>
+      <li>Λουκάνικο 3τμχ: 11.00€</li>
+      <li>Σασλίκ 2τμχ: 13.00€</li>
+      <li>Κοτομπουκιές 10τμχ: 10.00€</li>
+      <li>Κοντοσούβλι κοτόπουλο: 8.00€ / 11.00€</li>
+      <li>Κοντοσούβλι χοιρινό: 9.00€ / 12.00€</li>
+      <li>Κεμπάπ: 11.00€</li>
+    </ul>
+  </div>
+
+  <!-- Τυλιχτά -->
+  <div class="menu-category">
+    <h3>Τυλιχτά</h3>
+    <ul>
+      <li>Γύρος χοιρινό: πίτα 3.60€ / πιτόψωμο 6.00€ / sandwich 5.50€</li>
+      <li>Γύρος κοτόπουλο: 3.60€ / 6.00€ / 5.50€</li>
+      <li>Καλαμάκι χοιρινό: 3.60€ / 6.00€ / 5.50€</li>
+      <li>Καλαμάκι κοτόπουλο: 3.60€ / 6.00€ / 5.50€</li>
+      <li>Κοτομπέικον: 3.80€ / 6.30€ / 5.90€</li>
+      <li>Λουκάνικο: 3.60€ / 6.00€ / 5.50€</li>
+      <li>Πανσετάκι: 3.60€ / 6.00€ / 5.50€</li>
+      <li>Μπριζολάκι: 3.60€ / 6.00€ / 5.50€</li>
+      <li>Σασλίκ: 4.30€ / 7.00€ / 6.50€</li>
+      <li>Κοτομπουκιές: 3.70€ / 6.00€ / 5.80€</li>
+      <li>Καλαμάκι πρόβειο: 4.00€ / 6.50€ / 6.00€</li>
+      <li>Καλαμάκι μοσχάρι: 3.90€ / 6.20€ / 6.00€</li>
+      <li>Μπιφτέκι μοσχαρίσιο: 3.80€ / 6.00€ / 5.80€</li>
+      <li>Μπιφτέκι λαχανικών: 3.60€ / 5.80€ / 5.50€</li>
+      <li>Οικολογικό: 3.00€ / 4.50€ / 4.00€</li>
+      <li>Κοντοσούβλι κοτόπουλο: 3.90€ / 6.20€ / 5.80€</li>
+      <li>Κοντοσούβλι χοιρινό: 3.80€ / 6.00€ / 5.60€</li>
+      <li>Κεμπάπ: 3.60€ / 6.00€ / 5.50€</li>
+    </ul>
+  </div>
+
+  <!-- Αναψυκτικά -->
+  <div class="menu-category">
+    <h3>Αναψυκτικά</h3>
+    <ul>
+      <li>Coca Cola 330ml: 1.70€</li>
+      <li>Coca Cola Zero 330ml: 1.70€</li>
+      <li>Sprite 330ml: 1.70€</li>
+      <li>Fanta λεμονίτα 330ml: 1.70€</li>
+      <li>Fanta πορτοκάλι 330ml: 1.70€</li>
+      <li>Fanta πορτοκάλι μπλε 330ml: 1.70€</li>
+      <li>Soda 330ml: 1.70€</li>
+      <li>Coca Cola 500ml: 2.50€</li>
+      <li>Coca Cola Zero 500ml: 2.50€</li>
+      <li>Coca Cola 1.5L: 3.50€</li>
+      <li>Coca Cola Zero 1.5L: 3.50€</li>
+      <li>Fanta πορτοκάλι 1.5L: 3.50€</li>
+      <li>Νερό 500ml: 0.50€</li>
+      <li>Νερό 1.5L: 1.50€</li>
+    </ul>
+  </div>
+
+  <!-- Ποτά -->
+  <div class="menu-category">
+    <h3>Ποτά</h3>
+    <ul>
+      <li>Alfa 330ml: 2.00€ / 500ml: 3.00€</li>
+      <li>Amstel 330ml: 2.30€ / 500ml: 3.30€</li>
+      <li>Amstel Radler 330ml: 2.00€</li>
+      <li>Heineken 330ml: 2.30€ / 500ml: 3.30€</li>
+      <li>Kaiser 330ml: 2.20€ / 500ml: 3.20€</li>
+      <li>Κρασί 500ml: 4.00€ / 1L: 7.00€ (λευκό, κόκκινο, ροζέ)</li>
+    </ul>
+  </div>
+
+</section>
+
+<section class="about" id="about">
+  <h2 class="section-title">Σχετικά με εμάς</h2>
+  <p>Στην Πίτα Βαλίας προσφέρουμε αυθεντικές ελληνικές γεύσεις από φρέσκα υλικά. Από σουβλάκι με γύρο μέχρι χωριάτικες σαλάτες και τζατζίκι, κάθε μπουκιά είναι μια εμπειρία της Ελλάδας. Στόχος μας είναι η ποιότητα, η ταχύτητα και το χαμόγελο!</p>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="section-title">Επικοινωνία</h2>
+  <form action="https://formspree.io/f/xblprllj" method="POST">
+    <input type="text" name="name" placeholder="Το όνομά σας" required>
+    <input type="email" name="_replyto" placeholder="Το email σας" required>
+    <textarea name="message" rows="4" placeholder="Το μήνυμά σας" required></textarea>
+    <button type="submit">Αποστολή</button>
+  </form>
+  <p id="success-msg">Το μήνυμά σας εστάλη! Ευχαριστούμε.</p>
+</section>
+
+<footer>
+  &copy; 2025 Πίτα Βαλίας. Όλα τα δικαιώματα διατηρούνται.
+</footer>
+
+<script>
+  // Collapsible menu
+  const headers = document.querySelectorAll('.menu-category h3');
+  headers.forEach(h => {
+    h.addEventListener('click', () => {
+      const ul = h.nextElementSibling;
+      ul.classList.toggle('open');
+    });
+  });
+
+  // Formspree
+  const form = document.querySelector('form');
+  const successMsg = document.getElementById('success-msg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    fetch(form.action, {
+      method: form.method,
+      body: new FormData(form),
+      headers: {'Accept':'application/json'}
+    }).then(response=>{
+      if(response.ok){ successMsg.style.display='block'; form.reset(); }
+      else{ alert('Κάτι πήγε στραβά. Δοκιμάστε ξανά.'); }
+    }).catch(()=>alert('Κάτι πήγε στραβά. Δοκιμάστε ξανά.'));
+  });
+</script>
+
+</body>
+</html>
